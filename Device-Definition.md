@@ -1,8 +1,7 @@
-### 设备信息相关常量
+### definition of device infomation
 
-以下常量定义用于设备信息
 
-PAEW_DEV_INFOTYPE_PIN_STATE	0x00000001	设备信息的类型：PIN状态，表示PIN是否登录，或者PIN未设置
+PAEW_DEV_INFOTYPE_PIN_STATE	0x00000001	Device Info: PIN State.
 
 PAEW_DEV_INFOTYPE_COS_TYPE	0x00000002	设备信息的类型：COS类型，例如七龙珠或个人版
 
