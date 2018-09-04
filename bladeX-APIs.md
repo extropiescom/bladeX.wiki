@@ -1,19 +1,17 @@
-Chinese Version
+## definitions:
 
-#definitions:
-
-1.Device
+### 1.Device
 
 [https://github.com/extropiescom/bladeX/wiki/Device-Definition](https://github.com/extropiescom/bladeX/wiki/Device-Definition)
 
-2.ErrorCode
+### 2.ErrorCode
 
 [https://github.com/extropiescom/bladeX/wiki/Error-Code](https://github.com/extropiescom/bladeX/wiki/Error-Code)
 
-3.API static
+### 3.API static
 
 [https://github.com/extropiescom/bladeX/wiki/API-Static-Definition](https://github.com/extropiescom/bladeX/wiki/API-Static-Definition)
 
-#Android API
+## Android API
 
 [https://github.com/extropiescom/bladeX/wiki/bladeX-Adnroid-API--CN](https://github.com/extropiescom/bladeX/wiki/bladeX-Adnroid-API--CN)
