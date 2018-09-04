@@ -19,3 +19,4 @@ PIN.
 Function just in case.
 
 The code in SDK will orgnise the BLE command sent to bladeX to implement functions above and get the response from bladeX back. Developers could use API provided.
+[https://github.com/extropiescom/bladeX/wiki/bladeX-APIs](https://github.com/extropiescom/bladeX/wiki/bladeX-APIs)
