@@ -1,54 +1,23 @@
-## Android API列表
+## Android API list
 
-返回值 PAEW_RET_SUCCESS	函数执行成功
+return value PAEW_RET_SUCCESS function success
 
-其它值	详见“函数返回值”
-
-
-### Struct PAEW_DevInfo
-
-ucPINState	byte	PIN状态，有效值为PAEW_DEV_INFO_PIN_XX
-
-ucCOSType	byte	COS类型，有效值为PAEW_DEV_INFO_COS_TYPE_XXX
-
-ucChainType	byte	链类型，有效值为PAEW_DEV_INFO_CHAIN_TYPE_XXX
-
-nLcdState	long	屏幕状态，有效值为PAEW_DEV_INFO_LCD_XXX
-
-pbSerialNumber	byte[PAEW_DEV_INFO_SN_LEN]	设备序列号，当前内容为ASCII码序列
-
-pbCOSVersion	byte[PAEW_DEV_INFO_COS_VERSION_LEN]	设备COS版本号
-
-ucLifeCycle	byte	设备生命周期，有效值为PAEW_DEV_INFO_LIFECYCLE_XXX
-
-pbSessKeyHash	byte[PAEW_DEV_INFO_SESSKEY_HASH_LEN]	七龙珠设备的会话密钥HASH值，相同HASH值的设备为同一组设备
-
-nN	byte	七龙珠设备的N值
-
-nT	byte	七龙珠设备的T值
+error code and other value ref
+[https://github.com/extropiescom/bladeX/wiki/Error-Code](https://github.com/extropiescom/bladeX/wiki/Error-Code)
 
 ## com.extropies.common.MiddlewareInterface
 
-### 1.String toString(int nSNLen)
+### 1.String getReturnString(final int retValue)
 
-将设备信息转换为字符串
+convert return value int type to string	
 
-nSNLen	int	输入：序列号的有效长度
+input：int type return value，PAEW_RET_XXX
 
-PAEW_RET_SUCCESS	函数执行成功
+### 2.int getDeviceList(Object activity, String strFilter, int scanTimeout, Object enumCallback, String[] devNames, int[] devCount)
 
+get device list
 
-### 2.String getReturnString(final int retValue)
-
-将方法返回值转换为字符串	
-
-输入：需要转换的返回值，有效值为PAEW_RET_XXX
-
-### 3.int getDeviceList(Object activity, String strFilter, int scanTimeout, Object enumCallback, String[] devNames, int[] devCount)
-
-获取设备列表
-
-activity	Object	输入：连接设备需要的Activity对象
+activity	Object	input：Activity object to connect the device
 
 strFilter	String	输入：蓝牙枚举的过滤字符串，格式为device_name[####device_address]，其中device_name可以为目标设备名的一部分，device_address为目标设备地址
 
