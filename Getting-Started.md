@@ -7,7 +7,9 @@ To make your APP work with bladeX
    [https://github.com/extropiescom/bladeX.wiki.git](https://github.com/extropiescom/bladeX.wiki.git)
 
 3. Run the hi-bladeX demo to test your enviornment and the bladeX you got.
-![](http://www.tietuku.com/d107e740dd4d2c1f)
+
+![hi-bladeX](http://i1.bvimg.com/660660/b49544a7974e56f2.png)
+
 
 4. Reference the docs about how bladeX works with a APP wallet.
 
