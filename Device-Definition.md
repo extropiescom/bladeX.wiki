@@ -107,3 +107,40 @@ PAEW_DEV_INFO_LCD_WAITING_TIMEOUT	0x01000000
 PAEW_DEV_INFO_LCD_GET_MNENUM	0x02000000	
 
 PAEW_DEV_INFO_LCD_GETMNE_BYDEV	0x04000000	
+
+### Struct PAEW_DevInfo
+属性定义：
+
+ucPINState	byte	PIN状态，有效值为PAEW_DEV_INFO_PIN_XX
+
+ucCOSType	byte	COS类型，有效值为PAEW_DEV_INFO_COS_TYPE_XXX
+
+ucChainType	byte	链类型，有效值为PAEW_DEV_INFO_CHAIN_TYPE_XXX
+
+nLcdState	long	屏幕状态，有效值为PAEW_DEV_INFO_LCD_XXX
+
+pbSerialNumber	byte[PAEW_DEV_INFO_SN_LEN]	设备序列号，当前内容为ASCII码序列
+
+pbCOSVersion	byte[PAEW_DEV_INFO_COS_VERSION_LEN]	设备COS版本号
+
+ucLifeCycle	byte	设备生命周期，有效值为PAEW_DEV_INFO_LIFECYCLE_XXX
+
+pbSessKeyHash	byte[PAEW_DEV_INFO_SESSKEY_HASH_LEN]	七龙珠设备的会话密钥HASH值，相同HASH值的设备为同一组设备
+
+nN	byte	七龙珠设备的N值
+
+nT	byte	七龙珠设备的T值
+
+方法定义：
+
+String toString(int nSNLen)
+
+retValue	final int	输入：需要转换的返回值，有效值为PAEW_RET_XXX
+
+### 指纹相关
+常量定义：
+PAEW_FP_ID_LEN	0x01	指纹ID的数据长度
+
+FingerPrintID结构体定义：
+
+data	byte[PAEW_FP_ID_LEN]	指纹ID的数据域
