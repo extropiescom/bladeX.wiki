@@ -1,0 +1,8 @@
+To make your APP work with bladeX
+
+1. Contract extropies.com to get bladeX samples or EVB board. 
+2. Git clone the SDK and demo code.
+3. Run the hi-bladeX demo to test your enviornment and the bladeX you got.
+4. Reference the docs about how bladeX works with a APP wallet.
+5. Compile and Run api-bladeX demo.
+6. Try to integrate the api-bladeX code to you project.
