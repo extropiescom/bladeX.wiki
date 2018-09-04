@@ -8,7 +8,7 @@ Chinese Version
 
 2.ErrorCode
 
-[https://github.com/extropiescom/bladeX/wiki/Error-Code-CN](https://github.com/extropiescom/bladeX/wiki/Error-Code-CN)
+[https://github.com/extropiescom/bladeX/wiki/Error-Code](https://github.com/extropiescom/bladeX/wiki/Error-Code)
 
 3.API static
 
