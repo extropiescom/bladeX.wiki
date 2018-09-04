@@ -12,7 +12,7 @@ Chinese Version
 
 3.API static
 
-[https://github.com/extropiescom/bladeX/wiki/API-Definition-CN](https://github.com/extropiescom/bladeX/wiki/API-Definition-CN)
+[https://github.com/extropiescom/bladeX/wiki/API-Static-Definition](https://github.com/extropiescom/bladeX/wiki/API-Static-Definition)
 
 #Android API
 
