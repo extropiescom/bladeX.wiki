@@ -1,6 +1,6 @@
 Welcome to the bladeX wiki!
 
-![](http://i4.bvimg.com/660660/390c44ff8bd12162.png)
+![](https://github.com/extropiescom/bladeX/blob/master/pic/bladeX%20small.png?raw=true)
 
 bladeX is a card-size cryptocurrnecy wallet. The core of its system is a secure element based on ARM SC000. It can work with iOS and Android phones with BLE4.0 and desktop platform via USB. 
 
