@@ -8,9 +8,6 @@ To make your APP work with bladeX
 
 3. Run the hi-bladeX demo to test your enviornment and the bladeX you got.
 
-![hi-bladeX](http://i1.bvimg.com/660660/8f6af214eee41755.png)
-
-
 4. Reference the docs about how bladeX works with a APP wallet.
 
 5. Compile and Run api-bladeX demo.
