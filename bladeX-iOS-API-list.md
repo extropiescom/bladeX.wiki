@@ -1,6 +1,6 @@
 # bladeX iOS API list
 
-All API will return ONLY PAEW_RET_SUCCESS on success.
+All APIs will return ONLY PAEW_RET_SUCCESS on success.
 
 [Device defination ref](https://github.com/extropiescom/bladeX/wiki/Device-Definition)
 
