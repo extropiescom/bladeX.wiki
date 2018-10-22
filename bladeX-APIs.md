@@ -15,3 +15,7 @@
 ## Android API
 
 [https://github.com/extropiescom/bladeX/wiki/bladeX-Adnroid-API](https://github.com/extropiescom/bladeX/wiki/bladeX-Adnroid-API)
+
+## iOS API 
+
+[https://github.com/extropiescom/bladeX/wiki/bladeX-iOS-API-list](https://github.com/extropiescom/bladeX/wiki/bladeX-iOS-API-list)
