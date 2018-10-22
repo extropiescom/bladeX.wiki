@@ -105,3 +105,20 @@ MAX PIN length
 **PAEW_MAX_DEV_COUNT**	
 16	
 MAX device count
+
+**PAEW_IMAGE_NAME_MAX_LEN**	
+63	
+max byte length of image name
+
+**PAEW_LCD_CLEAR**	
+0x00	
+clear screen
+
+**PAEW_LCD_SHOW_LOGO**	
+0x01	
+show image
+
+**PAEW_LCD_CLEAR_SHOW_LOGO**	
+0x02	
+clear screen and show image
+
