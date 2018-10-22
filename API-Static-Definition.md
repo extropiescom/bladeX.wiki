@@ -94,13 +94,13 @@ max count in MNE group
 0x00	
 user authentication: PIN
 
-**PAEW_SIGN_AUTH_TYPE_FP	**
+**PAEW_SIGN_AUTH_TYPE_FP**
 0x01	
 user authentication: fingerprint
 
 **PAEW_PIN_MAX_LEN**	
 0x20	
-MAC PIN length
+MAX PIN length
 
 **PAEW_MAX_DEV_COUNT**	
 16	
