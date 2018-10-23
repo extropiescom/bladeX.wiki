@@ -16,9 +16,9 @@ This callback will notify a new bladeX device is found during bluetooth scanning
 
 Definition:
 
-typedef int(*tFunc_EnumCallback)(const char *szDevName, int nRSSI, int nState);
+`typedef int(*tFunc_EnumCallback)(const char *szDevName, int nRSSI, int nState);`
 
-This callback should always return PAEW_RET_SUCCESS.
+This callback should always return **PAEW_RET_SUCCESS**.
 
 Parameters:
 
@@ -26,7 +26,7 @@ Parameters:
 | ------ | ------ | ------ |
 | szDevName | const char * | IN: the name of the device which had just been found |
 | nRSSI | int | IN: the RSSI of the device |
-| nState | int | IN: the state of the device, see CBPeripheralState for more details |
+| nState | int | IN: the state of the device, see [CBPeripheralState](https://developer.apple.com/documentation/corebluetooth/cbperipheralstate) for more details |
 
 ### 0.2 Battery callback
 
@@ -34,9 +34,9 @@ This callback will notify battery source and battery state in every 6 seconds wh
 
 Definition:
 
-typedef int(*tFunc_BatteryCallback)(const int nBatterySource, const int nBatteryState);
+`typedef int(*tFunc_BatteryCallback)(const int nBatterySource, const int nBatteryState);`
 
-This function should always return  PAEW_RET_SUCCESS.
+This function should always return  **PAEW_RET_SUCCESS**.
 
 Parameters:
 
@@ -49,9 +49,9 @@ Parameters:
 
 Definition:
 
-typedef int(*tFunc_DisconnectedCallback)(const int status, const char *description);
+`typedef int(*tFunc_DisconnectedCallback)(const int status, const char *description);`
 
-This function should always return  PAEW_RET_SUCCESS.
+This function should always return  **PAEW_RET_SUCCESS**.
 
 Parameters:
 
@@ -65,14 +65,13 @@ Parameters:
 Additonal context for PAEW_GetDeviceListWithDevContext
 
 Definition:
-
-typedef struct _enumContext
-{
+```
+typedef struct _enumContext {
     int timeout;
     char searchName[100];
-    tFunc_EnumCallback enumCallBack;//enum call back, will be called every time when a new device is found
+    tFunc_EnumCallback enumCallBack;
 } EnumContext, *pEnumContext;
-
+```
 
 Parameters:
 
@@ -87,17 +86,13 @@ Parameters:
 Additonal context for PAEW_InitContextWithDevNameAndDevContext
 
 Definition:
-
+```
 typedef struct _connectContext{
-
     int timeout;
-
     tFunc_BatteryCallback batteryCallBack;
-
     tFunc_DisconnectedCallback disconnectedCallback;
-
 } ConnectContext, *pConnectContext;
-
+```
 
 Parameters:
 
@@ -113,9 +108,9 @@ Parameters:
 
 Definition:
 
-typedef int(*tFunc_GetAuthType)(void * const pCallbackContext, unsigned char * const pnAuthType);
+`typedef int(*tFunc_GetAuthType)(void * const pCallbackContext, unsigned char * const pnAuthType);`
 
-this function may returns one of two return values: PAEW_RET_SUCCESS and PAEW_RET_DEV_OP_CANCEL
+this function may returns one of two return values: **PAEW_RET_SUCCESS** and **PAEW_RET_DEV_OP_CANCEL**
 
 Parameters:
 
@@ -128,7 +123,7 @@ Parameters:
 
 Definition:
 
-typedef int(*tFunc_GetPIN)(void * const pCallbackContext, unsigned char * const pbPIN, size_t * const pnPINLen);
+`typedef int(*tFunc_GetPIN)(void * const pCallbackContext, unsigned char * const pbPIN, size_t * const pnPINLen);`
 
 this function may returns one of two return values: PAEW_RET_SUCCESS and PAEW_RET_DEV_OP_CANCEL
 
@@ -144,7 +139,7 @@ Parameters:
 
 Definition:
 
-typedef int(*tFunc_PutSignState)(void * const pCallbackContext, const int nSignState);
+`typedef int(*tFunc_PutSignState)(void * const pCallbackContext, const int nSignState);`
 
 Parameters:
 
@@ -156,62 +151,49 @@ Parameters:
 ### 1.4 PutSignState
 
 Definition:
-
+```
 typedef struct _signCallbacks {
-  
-	tFunc_GetAuthType	getAuthType;
-
+  	tFunc_GetAuthType	getAuthType;
 	tFunc_GetPIN		getPIN;
-
 	tFunc_PutSignState	putSignState;
-
 } signCallbacks;
-
+```
 
 Parameters:
 
 | Name | Type | Introduce |
 | ------ | ------ | ------ |
-| getAuthType | tFunc_GetAuthType | tFunc_GetAuthType	when sign function is invoked, getAuthType is called firstly, to get authenticate type which user chose or set by app, and should return PAEW_SIGN_AUTH_TYPE_XXX by pnAuthType |
-| getPIN | tFunc_GetPIN | if pnAuthType is PAEW_SIGN_AUTH_TYPE_PIN, this function is called to let app inject PIN value to sign procedure |
-| putSignState | tFunc_PutSignState | this function is called multiple times when waiting for sign procedure is completed, sign state can be one of the values of PAEW_RET_XXXX |
+| getAuthType | tFunc_GetAuthType | tFunc_GetAuthType	when sign function is invoked, getAuthType is called firstly, to get authenticate type which user chose or set by app, and should return **PAEW_SIGN_AUTH_TYPE_XXX** by pnAuthType |
+| getPIN | tFunc_GetPIN | if pnAuthType is **PAEW_SIGN_AUTH_TYPE_PIN**, this function is called to let app inject PIN value to sign procedure |
+| putSignState | tFunc_PutSignState | this function is called multiple times when waiting for sign procedure is completed, sign state can be one of the values of **PAEW_RET_XXXX** |
 
 ### 1.5 The sequence of calling of callback functions:
 
-1)	Call getAuthType, which returns PAEW_RET_SUCCESS or PAEW_RET_DEV_OP_CANCEL. If PAEW_RET_SUCCESS is returned, signature procedure goes on.
-2)	If user selected PAEW_SIGN_AUTH_TYPE_PIN, then getPIN is called to get PIN code, which returns PAEW_RET_SUCCESS or PAEW_RET_DEV_OP_CANCEL. If PAEW_RET_SUCCESS is returned, signature procedure goes on.
+1)	Call `getAuthType`, which returns **PAEW_RET_SUCCESS** or **PAEW_RET_DEV_OP_CANCEL**. If **PAEW_RET_SUCCESS** is returned, signature procedure goes on.
+2)	If user selected **PAEW_SIGN_AUTH_TYPE_PIN**, then `getPIN` is called to get PIN code, which returns **PAEW_RET_SUCCESS** or **PAEW_RET_DEV_OP_CANCEL**. If **PAEW_RET_SUCCESS** is returned, signature procedure goes on.
 3)	Do signature using user selected authenticate method.
-4)	If signature procedure returns error code, and authenticate method is not PAEW_SIGN_AUTH_TYPE_PIN, then getPIN is called to get PIN code. Then, signature is invoked again using PAEW_SIGN_AUTH_TYPE_PIN authenticate.
+4)	If signature procedure returns error code, and authenticate method is not **PAEW_SIGN_AUTH_TYPE_PIN**, then `getPIN` is called to get PIN code. Then, signature is invoked again using **PAEW_SIGN_AUTH_TYPE_PIN** authenticate.
 
-
+```
 if (PAEW_RET_SUCCESS != getAuthType (&nAuthType)) {
-
     return;
-
 }
 
 if (PAEW_SIGN_AUTH_TYPE_PIN == nAuthType) {
-
     if (PAEW_RET_SUCCESS != getPIN (szPIN)) {
-
         return;
-
     }
-
 }
 
 nResult = (do signature with user selected authenticate type (finger print or PIN))
 
 if ((PAEW_RET_SUCCESS != nResult) && (PAEW_SIGN_AUTH_TYPE_PIN != nAuthType)) {
-
     if (PAEW_RET_SUCCESS != getPIN (szPIN)) {
-
         return;
-
     }
     (do signature with PIN authority)
-
 }
+```
 
 ## 2. Common functions
 
@@ -220,7 +202,7 @@ if ((PAEW_RET_SUCCESS != nResult) && (PAEW_SIGN_AUTH_TYPE_PIN != nAuthType)) {
 
 Definition:
 
-int EWALLET_API PAEW_GetLibraryVersion(unsigned char * const pbVersion, size_t * const pnVersionLen);
+`int EWALLET_API PAEW_GetLibraryVersion(unsigned char * const pbVersion, size_t * const pnVersionLen);`
 
 Parameters:
 
@@ -242,7 +224,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetDeviceListWithDevContext(const unsigned char nDeviceType, char * const szDeviceNames, size_t * const pnDeviceNameLen, size_t * const pnDevCount, void * const pDevContext, const size_t nDevContextLen);
+`int EWALLET_API PAEW_GetDeviceListWithDevContext(const unsigned char nDeviceType, char * const szDeviceNames, size_t * const pnDeviceNameLen, size_t * const pnDevCount, void * const pDevContext, const size_t nDevContextLen);`
 
 Parameters:
 
@@ -267,7 +249,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_InitContextWithDevName(void ** const ppPAEWContext, const char * const szDeviceName, const unsigned char nDeviceType, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);
+`int EWALLET_API PAEW_InitContextWithDevName(void ** const ppPAEWContext, const char * const szDeviceName, const unsigned char nDeviceType, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);`
 
 Parameters:
 
@@ -290,7 +272,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_InitContext(void ** const ppPAEWContext, size_t * const pnDevCount, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);
+`int EWALLET_API PAEW_InitContext(void ** const ppPAEWContext, size_t * const pnDevCount, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);`
 
 Parameters:
 
@@ -312,7 +294,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_SetDevContext(void * const pPAEWContext, const size_t nDevIndex, void * const pDevContext, const size_t nDevContextLen);
+`int EWALLET_API PAEW_SetDevContext(void * const pPAEWContext, const size_t nDevIndex, void * const pDevContext, const size_t nDevContextLen);`
 
 Parameters:
 
@@ -334,7 +316,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetDevContext(void * const pPAEWContext, const size_t nDevIndex, void ** const ppDevContext);
+`int EWALLET_API PAEW_GetDevContext(void * const pPAEWContext, const size_t nDevIndex, void ** const ppDevContext);`
 
 Parameters:
 
@@ -355,7 +337,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_FreeContext(void * const pPAEWContext);
+`int EWALLET_API PAEW_FreeContext(void * const pPAEWContext);`
 
 Parameters:
 
@@ -374,7 +356,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetDevInfo(void * const pPAEWContext, const size_t nDevIndex, const uint32_t nDevInfoType, PAEW_DevInfo * const pDevInfo);
+`int EWALLET_API PAEW_GetDevInfo(void * const pPAEWContext, const size_t nDevIndex, const uint32_t nDevInfoType, PAEW_DevInfo * const pDevInfo);`
 
 Parameters:
 
@@ -404,7 +386,7 @@ NOT SUPPORTED ON bladeX
 
 Definition:
 
-int EWALLET_API PAEW_GetTradeAddressFromSeed(const unsigned char * const pbSeed, const size_t nSeedLen, const uint32_t * const puiDerivePath, const size_t nDerivePathLen, unsigned char * const pbPrivateKey, size_t * const pnPrivateKeyLen, const unsigned char bTestNet, const unsigned char nCoinType, unsigned char * const pbTradeAddress, size_t * const pnTradeAddressLen);
+`int EWALLET_API PAEW_GetTradeAddressFromSeed(const unsigned char * const pbSeed, const size_t nSeedLen, const uint32_t * const puiDerivePath, const size_t nDerivePathLen, unsigned char * const pbPrivateKey, size_t * const pnPrivateKeyLen, const unsigned char bTestNet, const unsigned char nCoinType, unsigned char * const pbTradeAddress, size_t * const pnTradeAddressLen);`
 
 Parameters:
 
@@ -418,7 +400,7 @@ Parameters:
 | bTestNet | const unsigned char | IN: if need address value, 0 means formal net, and other value means test net |
 | nCoinType | const unsigned char | IN: if need address value, coin type must be PAEW_COIN_TYPE_XXX |
 | pbTradeAddress | unsigned char * const | OUT: if need address value, this means coin address restored from seed and derive path, ; if don’t need address, must be NULL|
-| pnTradeAddressLen | size_t * const | IN/OUT: contains size of pbTradeAddress as input, and contains actual length of address as output; if don’t need address, should be NULL|
+| pnTradeAddressLen | size_t * const | IN/OUT: contains size of pbTradeAddress as input, and contains actual length of address as output; if don’t need address, should be NULL |
 
 Return Values:
 
@@ -442,7 +424,7 @@ NOT SUPPORTED ON bladeX
 
 Definition:
 
-int EWALLET_API PAEW_DeriveTradeAddress(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nCoinType, const uint32_t * const puiDerivePath, const size_t nDerivePathLen);
+`int EWALLET_API PAEW_DeriveTradeAddress(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nCoinType, const uint32_t * const puiDerivePath, const size_t nDerivePathLen);`
 
 Parameters:
 
@@ -465,7 +447,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetTradeAddress(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nCoinType , const unsigned char nShowOnScreen, unsigned char * const pbTradeAddress, size_t * const pnTradeAddressLen);
+`int EWALLET_API PAEW_GetTradeAddress(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nCoinType , const unsigned char nShowOnScreen, unsigned char * const pbTradeAddress, size_t * const pnTradeAddressLen);`
 
 Parameters:
 
@@ -488,11 +470,11 @@ Return Values:
 ### 2.16 BTC signature (called after PAEW_DeriveTradeAddress)
 
 Definition:
-
+```
 int EWALLET_API PAEW_BTC_TXSign(void * const pPAEWContext, const size_t nDevIndex, const size_t nUTXOCount, const unsigned char * const * const ppbUTXO, const size_t * const pnUTXOLen, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const * const ppbTXSig, size_t * const pnTXSigLen);
 
 int EWALLET_API PAEW_BTC_TXSign_Ex(void * const pPAEWContext, const size_t nDevIndex, const size_t nUTXOCount, const unsigned char * const * const ppbUTXO, const size_t * const pnUTXOLen, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const * const ppbTXSig, size_t * const pnTXSigLen, const signCallbacks * const pSignCallbacks, void * const pSignCallbackContext);
-
+```
 
 Parameters:
 
@@ -520,10 +502,11 @@ Return Values:
 ### 2.17 ETH signature (called after PAEW_DeriveTradeAddress)
 
 Definition:
-
+```
 int EWALLET_API PAEW_ETH_TXSign(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen);
-int EWALLET_API PAEW_ETH_TXSign_Ex(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen, const signCallbacks * const pSignCallbacks, void * const pSignCallbackContext);
 
+int EWALLET_API PAEW_ETH_TXSign_Ex(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen, const signCallbacks * const pSignCallbacks, void * const pSignCallbackContext);
+```
 
 Parameters:
 
@@ -552,11 +535,11 @@ Will support on bladeX in the future
 ### 2.19 CYB signature (called after PAEW_DeriveTradeAddress)
 
 Definition:
-
+```
 int EWALLET_API PAEW_CYB_TXSign(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen);
 
 int EWALLET_API PAEW_CYB_TXSign_Ex(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen, const signCallbacks * const pSignCallbacks, void * const pSignCallbackContext);
-
+```
 
 Parameters:
 
@@ -581,11 +564,11 @@ Return Values:
 ### 2.20 EOS signature (called after PAEW_DeriveTradeAddress)
 
 Definition:
-
+```
 int EWALLET_API PAEW_EOS_TXSign(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen);
 
 int EWALLET_API PAEW_EOS_TXSign_Ex(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbCurrentTX, const size_t nCurrentTXLen, unsigned char * const pbTXSig, size_t * const pnTXSigLen, const signCallbacks * const pSignCallbacks, void * const pSignCallbackContext);
-
+```
 
 Parameters:
 
@@ -611,7 +594,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_EOS_TX_Serialize(const char * const szTransactionString, unsigned char * const pbTransactionData, size_t * pnTransactionLen);
+`int EWALLET_API PAEW_EOS_TX_Serialize(const char * const szTransactionString, unsigned char * const pbTransactionData, size_t * pnTransactionLen);`
 
 Parameters:
 
@@ -632,18 +615,7 @@ Return Values:
 
 ### 2.22 EOS transaction string (Json) partially serialization (implemented by software)
 
-Definition:
-
-int EWALLET_API PAEW_EOS_TX_Part_Serialize(const unsigned int nPartIndex, const char * const szTransactionString, unsigned char * const pbTransactionData, size_t * pnTransactionLen);
-
-Parameters:
-
-| Name | Type | Introduce |
-| ------ | ------ | ------ |
-| nPartIndex | const unsigned int | IN: EOS transaction part id, which value is one of the following：<br/>PAEW_SIG_NEO_TX_HEADER<br/>PAEW_SIG_NEO_TX_SPEC_COUNT<br/>PAEW_SIG_NEO_TX_SPEC_DATA<br/>PAEW_SIG_NEO_TX_ATTRIBUTE<br/>PAEW_SIG_NEO_TX_IN_COUNT<br/>PAEW_SIG_NEO_TX_IN<br/>PAEW_SIG_NEO_TX_OUT_C |
-| szTransactionString | const char * const | IN: transaction string, ref_block_prefix field must wrapped by “” (as a string) |
-| pbTransactionData | unsigned char * const | OUT: contains serialized bin data |
-| pnTransactionLen | size_t * | IN/OUT: contains size of buffer of pbTransactionData as input, and contains actual length of serialized bin data as output |
+Only for Sabre, NOT NEEDED on bladeX
 
 Return Values:
 
@@ -673,7 +645,8 @@ NOT SUPPORTED ON bladeX
 
 Definition:
 
-int EWALLET_API PAEW_ChangePIN(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_ChangePIN(void * const pPAEWContext, const size_t nDevIndex);`
+
 Parameters:
 
 | Name | Type | Introduce |
@@ -696,7 +669,7 @@ NOT SUPPORTED ON bladeX
 
 Definition:
 
-int EWALLET_API PAEW_GenerateSeed_GetMnes(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nSeedLen, unsigned char * const pbMneWord, size_t * const pnMneWordLen, size_t * const pnCheckIndex, size_t * const pnCheckIndexCount);
+`int EWALLET_API PAEW_GenerateSeed_GetMnes(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nSeedLen, unsigned char * const pbMneWord, size_t * const pnMneWordLen, size_t * const pnCheckIndex, size_t * const pnCheckIndexCount);`
 
 Parameters:
 
@@ -721,7 +694,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GenerateSeed_CheckMnes(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbMneWord, const size_t nMneWordLen);
+`int EWALLET_API PAEW_GenerateSeed_CheckMnes(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbMneWord, const size_t nMneWordLen);`
 
 Parameters:
 
@@ -743,7 +716,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_ChangePIN_Input(void * const pPAEWContext, const size_t nDevIndex, const char * const szOldPIN, const char * const szNewPIN);
+`int EWALLET_API PAEW_ChangePIN_Input(void * const pPAEWContext, const size_t nDevIndex, const char * const szOldPIN, const char * const szNewPIN);`
 
 Parameters:
 
@@ -767,7 +740,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_InitPIN(void * const pPAEWContext, const size_t nDevIndex, const char * const szPIN);
+`int EWALLET_API PAEW_InitPIN(void * const pPAEWContext, const size_t nDevIndex, const char * const szPIN);`
 
 Parameters:
 
@@ -790,7 +763,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_VerifyPIN(void * const pPAEWContext, const size_t nDevIndex, const char * const szPIN);
+`int EWALLET_API PAEW_VerifyPIN(void * const pPAEWContext, const size_t nDevIndex, const char * const szPIN);`
 
 Parameters:
 
@@ -811,7 +784,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetFPList(void * const pPAEWContext, const size_t nDevIndex, FingerPrintID * const pFPList, size_t * const pnFPListCount);
+`int EWALLET_API PAEW_GetFPList(void * const pPAEWContext, const size_t nDevIndex, FingerPrintID * const pFPList, size_t * const pnFPListCount);`
 
 Parameters:
 
@@ -834,7 +807,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_VerifyFP(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_VerifyFP(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -854,7 +827,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetVerifyFPList(void * const pPAEWContext, const size_t nDevIndex, FingerPrintID * const pFPList, size_t * const pnFPListCount)
+`int EWALLET_API PAEW_GetVerifyFPList(void * const pPAEWContext, const size_t nDevIndex, FingerPrintID * const pFPList, size_t * const pnFPListCount);`
 
 Parameters:
 
@@ -876,7 +849,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_EnrollFP(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_EnrollFP(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -896,7 +869,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetFPState(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_GetFPState(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -916,7 +889,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_AbortFP(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_AbortFP(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -936,7 +909,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_DeleteFP(void * const pPAEWContext, const size_t nDevIndex, const FingerPrintID * const pFPID, const size_t nFPCount);
+`int EWALLET_API PAEW_DeleteFP(void * const pPAEWContext, const size_t nDevIndex, const FingerPrintID * const pFPID, const size_t nFPCount);`
 
 Parameters:
 
@@ -958,7 +931,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_CalibrateFP(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_CalibrateFP(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -974,13 +947,11 @@ Return Values:
 | PAEW_RET_SUCCESS | Success |
 | Other	| Refer to “[Return Value](https://github.com/extropiescom/bladeX/wiki/Error-Code)”|
 
-
-
 ### 2.42 Initialize context (using device name and device context)
 
 Definition:
 
-int EWALLET_API PAEW_InitContextWithDevNameAndDevContext(void ** const ppPAEWContext, const char * const szDeviceName, const unsigned char nDeviceType, void * const pDevContext, const size_t nDevContextLen, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);
+`int EWALLET_API PAEW_InitContextWithDevNameAndDevContext(void ** const ppPAEWContext, const char * const szDeviceName, const unsigned char nDeviceType, void * const pDevContext, const size_t nDevContextLen, const tFunc_Proc_Callback pProcCallback, callback_param * const pCallbackParam);`
 
 Parameters:
 
@@ -1004,13 +975,13 @@ Return Values:
 
 ### 2.43 Get client config data
 
-
+Only for Sabre, NOT NEEDED on bladeX
 
 ### 2.44 (Used only by bio device) Clear device screen
 
 Definition:
 
-int EWALLET_API PAEW_PowerOff(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_PowerOff(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -1030,7 +1001,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_PowerOff(void * const pPAEWContext, const size_t nDevIndex);
+`int EWALLET_API PAEW_PowerOff(void * const pPAEWContext, const size_t nDevIndex);`
 
 Parameters:
 
@@ -1049,7 +1020,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetDeviceCheckCode(void * const pPAEWContext, const size_t nDevIndex, unsigned char * const pbCheckCode, size_t * const pnCheckCodeLen);
+`int EWALLET_API PAEW_GetDeviceCheckCode(void * const pPAEWContext, const size_t nDevIndex, unsigned char * const pbCheckCode, size_t * const pnCheckCodeLen);`
 
 Parameters:
 
@@ -1071,7 +1042,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_SetImageData(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, const unsigned char * const pbImageData, const size_t nImageDataLen);
+`int EWALLET_API PAEW_SetImageData(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, const unsigned char * const pbImageData, const size_t nImageDataLen);`
 
 Parameters:
 
@@ -1094,7 +1065,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_ShowImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, const unsigned char nLCDMode);
+`int EWALLET_API PAEW_ShowImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, const unsigned char nLCDMode);`
 
 Parameters:
 
@@ -1117,7 +1088,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_SetLogoImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex);
+`int EWALLET_API PAEW_SetLogoImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex);`
 
 Parameters:
 
@@ -1139,7 +1110,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetImageList(void * const pPAEWContext, const size_t nDevIndex, unsigned char * const pbImageIndex, size_t * const pnImageCount);
+`int EWALLET_API PAEW_GetImageList(void * const pPAEWContext, const size_t nDevIndex, unsigned char * const pbImageIndex, size_t * const pnImageCount);`
 
 Parameters:
 
@@ -1162,7 +1133,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_GetImageName(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, unsigned char * const pbImageName, size_t * const pnImageNameLen);
+`int EWALLET_API PAEW_GetImageName(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex, unsigned char * const pbImageName, size_t * const pnImageNameLen);`
 
 Parameters:
 
@@ -1186,7 +1157,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_SetLogoImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex);
+`int EWALLET_API PAEW_SetLogoImage(void * const pPAEWContext, const size_t nDevIndex, const unsigned char nImageIndex);`
 
 Parameters:
 
@@ -1208,7 +1179,7 @@ Return Values:
 
 Definition:
 
-int EWALLET_API PAEW_ConvertBMP(const unsigned char * const pbOrigImage, const size_t nOrigImageLen, const size_t nWidth, const size_t nHeight, unsigned char * const pbDestImage, size_t * const pnDestImageLen);
+`int EWALLET_API PAEW_ConvertBMP(const unsigned char * const pbOrigImage, const size_t nOrigImageLen, const size_t nWidth, const size_t nHeight, unsigned char * const pbDestImage, size_t * const pnDestImageLen);`
 
 Parameters:
 
