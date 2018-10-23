@@ -1,3 +1,7 @@
+## Recommended procedures for walllet app calling bladeX API
+
+[https://github.com/extropiescom/bladeX/wiki/Recommended-procedures-for-walllet-app-calling-bladeX-API](https://github.com/extropiescom/bladeX/wiki/Recommended-procedures-for-walllet-app-calling-bladeX-API)
+
 ## definitions:
 
 ### 1.Device
