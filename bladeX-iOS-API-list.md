@@ -456,7 +456,7 @@ Parameters:
 | ppPAEWContext | void ** const | IN/OUT: context, shouldn’t be NULL |
 | nDevIndex | const size_t | IN: index of device, valid range of value is [0, nDevCount-1] |
 | nCoinType | const unsigned char | IN: coin type (PAEW_COIN_TYPE_XXX) |
-| nShowOnScreen | const unsigned char | IN: if address be shown on screen, 0 means not to show, and non-zero value means show on screen |
+| nShowOnScreen | const unsigned char | IN: whether address should be shown on screen, 0 means not to show, and non-zero value means show on screen |
 | pbTradeAddress | unsigned char * const | OUT: buffer contains coin address, shouldn’t be NULL |
 | pnTradeAddressLen | size_t * const | IN/OUT: contains size of pbTradeAddress as input, and contains actual length of address as output |
 
