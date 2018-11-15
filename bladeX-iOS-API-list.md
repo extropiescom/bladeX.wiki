@@ -787,6 +787,8 @@ Will support on bladeX in the future
 
 ### 2.25 Clear User COS
 
+It is strongly recommended to wait 5 seconds at least after clear COS completed.
+
 Definition:
 
 `int EWALLET_API PAEW_ClearCOS(void * const pPAEWContext, const size_t nDevIndex);`
@@ -832,6 +834,8 @@ Return Values:
 ### 2.28 Update User COS
 
 **MUST** call [**PAEW_ClearCOS**](#225-clear-user-cos) before update
+
+**MUST** free context and reconnect to bladeX after update completed.
 
 Definition:
 ```
