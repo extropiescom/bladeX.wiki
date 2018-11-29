@@ -18,6 +18,10 @@
 
 ## Android API
 
+[https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API-(For-hackathon)](https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API-(For-hackathon))
+
+## Android API
+
 [https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API](https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API)
 
 ## iOS API 
