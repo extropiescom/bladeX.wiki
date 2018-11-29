@@ -16,7 +16,7 @@
 
 [https://github.com/extropiescom/bladeX/wiki/API-Static-Definition](https://github.com/extropiescom/bladeX/wiki/API-Static-Definition)
 
-## Android API
+## Android API (For Hackathon)
 
 [https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API-(For-hackathon)](https://github.com/extropiescom/bladeX/wiki/bladeX-Android-API-(For-hackathon))
 
