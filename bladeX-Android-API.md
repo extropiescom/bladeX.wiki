@@ -306,7 +306,7 @@ devIndex	int	input：input：device index 0~devcount -1
 
 signCallback	Object	input：callback for sign transaction，user authentication mode should be selected in this function. Waiting for user operation on bladeX done by pulling status from it。Interface type：com.extropies.common.CommonUtility.signCallback
 
-transaction	byte[]	input：transaction data to be signed
+transaction	byte[]	input：transaction data to be signed, transaction data is serialized result of a json transaction string, prefixed with chain_id (32 bytes) and tailed with zeros (32 bytes)
 
 signature	byte[]	output：An array lengh =PAEW_ETH_SIG_MAX_LEN，signature as output
 
