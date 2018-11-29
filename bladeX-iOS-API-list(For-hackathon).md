@@ -80,6 +80,8 @@
 
 [  2.25 (Used only by bio device) Turn off power of the device](#225-used-only-by-bio-device-turn-off-power-of-the-device)
 
+[  2.26 (Used only by bio device) Import mnemonics to initialize device](#226-used-only-by-bio-device-import-mnemonics-to-initialize-device)
+
 ## Conclusion
 All APIs will return ONLY PAEW_RET_SUCCESS on success.
 
@@ -805,6 +807,28 @@ Parameters:
 | ------ | ------ | ------ |
 | pPAEWContext | void * const | IN: context, shouldn’t be NULL |
 | nDevIndex | const size_t | IN: index of device, valid range of value is [0, nDevCount-1] |
+Return Values:
+
+| Name | Introduce |
+| ------ | ------ |
+| PAEW_RET_SUCCESS | Success |
+| Other	| Refer to “[Return Value](https://github.com/extropiescom/bladeX/wiki/Error-Code)”|
+
+### 2.26 (Used only by bio device) Import mnemonics to initialize device
+
+Definition:
+
+`int EWALLET_API PAEW_ImportSeed(void * const pPAEWContext, const size_t nDevIndex, const unsigned char * const pbMneWord, const size_t nMneWordLen);`
+
+Parameters:
+
+| Name | Type | Introduce |
+| ------ | ------ | ------ |
+| pPAEWContext | void * const | IN: context, shouldn’t be NULL |
+| nDevIndex | const size_t | IN: index of device, valid range of value is [0, nDevCount-1] |
+| pbMneWord | const unsigned char * const | IN: mnemonic words string in C-style, with ONLY ONE SPACE between each words(space should not occur at beginning or ending position) |
+| nMneWordLen | const size_t | string length of pbMneWord |
+
 Return Values:
 
 | Name | Introduce |
