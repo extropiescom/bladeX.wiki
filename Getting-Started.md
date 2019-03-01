@@ -4,9 +4,14 @@ To make your APP work with bladeX
 
 2. Git clone the SDK and demo code.
 
-   [https://github.com/extropiescom/bladeX.wiki.git](https://github.com/extropiescom/bladeX.wiki.git)
+   [Android demo](https://github.com/extropiescom/bladeX)
 
-3. Run the hi-bladeX demo to test your enviornment and the bladeX you got.
+   [iOS demo in Objective-C](https://github.com/extropiescom/BladeX_iOS)
+
+   [iOS demo in Swift](https://github.com/extropiescom/BladeX_iOS_swift)
+
+
+3. Run the hi-bladeX demo to test your environment and the bladeX you got.
 
 4. Reference the docs about how bladeX works with a APP wallet.
 
